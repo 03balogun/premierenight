@@ -76,7 +76,7 @@ const WatchlistStack = () => {
 const HomeIcon = () => <TabIcon color="">🏠</TabIcon>;
 const WatchlistIcon = () => <TabIcon color="">⭐</TabIcon>;
 
-const RootNavigator = () => {
+const TabNavigator = () => {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -95,7 +95,7 @@ const RootNavigator = () => {
       }}
     >
       <Tab.Screen
-        name="HOME"
+        name="HomeStack"
         component={HomeStack}
         options={{
           tabBarLabel: 'Home',
@@ -103,7 +103,7 @@ const RootNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="WATCHLIST"
+        name="WatchlistStack"
         component={WatchlistStack}
         options={{
           tabBarLabel: 'Watchlist',
@@ -111,6 +111,23 @@ const RootNavigator = () => {
         }}
       />
     </Tab.Navigator>
+  );
+};
+
+const RootNavigator = () => {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen
+        name="ROOT_NAVIGATOR"
+        component={TabNavigator}
+      />
+
+    {/* Other stack nav */}
+    </Stack.Navigator>
   );
 };
 

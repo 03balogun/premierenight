@@ -30,7 +30,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { data: searchData, isLoading: isSearching } =
     useSearchMovies(searchQuery);
 
-  const handleMoviePress = (movie: Movie) => {
+  const handleMoviePress = async (movie: Movie) => {
     navigation.navigate('MOVIE_DETAIL', { id: movie.id, movie });
   };
 
