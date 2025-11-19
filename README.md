@@ -1,6 +1,6 @@
 # Premiere Night 🎬
 
-A modern React Native movie discovery app that allows users to browse films, view details, and manage a personal watchlist. Built with TypeScript and integrated with The Movie Database (TMDb) API.
+A react Native movie discovery app that allows users to browse films, view details, and manage a personal watchlist. Built with TypeScript and integrated with The Movie Database (TMDb) API.
 
 ## Features
 
