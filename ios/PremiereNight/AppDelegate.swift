@@ -31,6 +31,36 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     return true
   }
+
+
+  /**
+   * Handle URL opening when app is in foreground or background.
+   * This method is called by iOS when a custom URL scheme is opened.
+   * It forwards the URL to React Native's Linking module via RCTLinkingManager.
+   */
+  func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+  ) -> Bool {
+    return RCTLinkingManager.application(app, open: url, options: options)
+  }
+
+  /**
+   * Handle universal links (https:// URLs).
+   * Required for iOS 9+ universal link support.
+   */
+  func application(
+    _ application: UIApplication,
+    continue userActivity: NSUserActivity,
+    restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+  ) -> Bool {
+    return RCTLinkingManager.application(
+      application,
+      continue: userActivity,
+      restorationHandler: restorationHandler
+    )
+  }
 }
 
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
