@@ -6,6 +6,6 @@ export const navigationRef = createNavigationContainerRef<ROOT_STACK>()
 
 export function navigate(name: keyof ROOT_STACK, params?: any) {
   if (navigationRef.isReady()) {
-    navigationRef.navigateDeprecated(name as any, params)
+    navigationRef.navigate(name, params)
   }
 }
